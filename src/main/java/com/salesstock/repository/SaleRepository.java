@@ -1,3 +1,4 @@
+
 package com.salesstock.repository;
 
 import com.salesstock.entity.Sale;
@@ -29,4 +30,14 @@ public interface SaleRepository extends JpaRepository<Sale, Long> {
 
     @Query("SELECT SUM(s.totalAmount) FROM Sale s")
     BigDecimal sumAllSales();
+
+    @Query("""
+           SELECT COUNT(s)
+           FROM Sale s
+           WHERE s.saleDate >= :start AND s.saleDate < :end
+           """)
+    long countSalesBetween(
+            @Param("start") LocalDateTime start,
+            @Param("end") LocalDateTime end
+    );
 }

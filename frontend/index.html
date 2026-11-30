@@ -71,85 +71,151 @@
             <main class="main-content">
 
                 <!-- Dashboard -->
-                <section id="dashboard" class="page">
-                    <div class="page-heading">
-                        <div>
-                            <h2>Dashboard</h2>
-                            <p>Here’s an overview of your inventory and sales.</p>
-                        </div>
 
-                        <button class="primary-btn" id="dashboard-add-product">
-                            + Add Product
-                        </button>
-                    </div>
+<!-- Dashboard -->
+<section id="dashboard" class="page">
+    <div class="page-heading">
+        <div>
+            <h2>Business Overview</h2>
+            <p>Track your business performance and inventory in real time.</p>
+        </div>
+        <button class="primary-btn" id="dashboard-add-product">
+            + Add Product
+        </button>
+    </div>
 
-                    <div class="summary-grid">
-                        <article class="summary-card">
-                            <div class="summary-top">
-                                <span>Total Products</span>
-                                <span class="summary-icon blue">▤</span>
-                            </div>
-                            <p class="summary-value" id="total-products">0</p>
-                            <p class="summary-note">Products in your inventory</p>
-                        </article>
+    <!-- Main business statistics -->
+    <div class="summary-grid">
 
-                        <article class="summary-card">
-                            <div class="summary-top">
-                                <span>Total Units in Stock</span>
-                                <span class="summary-icon green">▦</span>
-                            </div>
-                            <p class="summary-value" id="total-units">0</p>
-                            <p class="summary-note">Available units across products</p>
-                        </article>
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Total Revenue</span>
+                <span class="summary-icon blue">₹</span>
+            </div>
+            <p class="summary-value" id="total-revenue">₹0.00</p>
+            <p class="summary-note">Revenue from all recorded sales</p>
+        </article>
 
-                        <article class="summary-card">
-                            <div class="summary-top">
-                                <span>Total Sales</span>
-                                <span class="summary-icon purple">₹</span>
-                            </div>
-                            <p class="summary-value" id="total-sales">₹0.00</p>
-                            <p class="summary-note">Recorded sales value</p>
-                        </article>
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Total Sales</span>
+                <span class="summary-icon purple">↗</span>
+            </div>
+            <p class="summary-value" id="total-sales">0</p>
+            <p class="summary-note">Total transactions recorded</p>
+        </article>
 
-                        <article class="summary-card">
-                            <div class="summary-top">
-                                <span>Low Stock Products</span>
-                                <span class="summary-icon orange">!</span>
-                            </div>
-                            <p class="summary-value" id="low-stock">0</p>
-                            <p class="summary-note">At or below minimum stock</p>
-                        </article>
-                    </div>
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Today's Sales</span>
+                <span class="summary-icon green">▤</span>
+            </div>
+            <p class="summary-value" id="today-sales-count">0</p>
+            <p class="summary-note">Transactions today</p>
+        </article>
 
-                    <div class="content-card">
-                        <div class="card-heading">
-                            <div>
-                                <h3>Current Stock</h3>
-                                <p>Overview of products currently in inventory</p>
-                            </div>
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Today's Revenue</span>
+                <span class="summary-icon orange">₹</span>
+            </div>
+            <p class="summary-value" id="today-revenue">₹0.00</p>
+            <p class="summary-note">Revenue earned today</p>
+        </article>
 
-                            <button class="text-btn" data-go-page="stock">
-                                View all products →
-                            </button>
-                        </div>
+    </div>
 
-                        <div class="table-wrap">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Product</th>
-                                        <th>Category</th>
-                                        <th>Price</th>
-                                        <th>Quantity</th>
-                                        <th>Stock Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="dashboard-table"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
+    <!-- Inventory overview -->
+    <div class="summary-grid">
 
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Total Products</span>
+                <span class="summary-icon blue">▤</span>
+            </div>
+            <p class="summary-value" id="total-products">0</p>
+            <p class="summary-note">Products in inventory</p>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Total Units in Stock</span>
+                <span class="summary-icon green">▦</span>
+            </div>
+            <p class="summary-value" id="total-units">0</p>
+            <p class="summary-note">Available stock quantity</p>
+        </article>
+
+        <article class="summary-card">
+            <div class="summary-top">
+                <span>Low Stock Products</span>
+                <span class="summary-icon orange">!</span>
+            </div>
+            <p class="summary-value" id="low-stock">0</p>
+            <p class="summary-note">Products needing attention</p>
+        </article>
+
+    </div>
+
+    <!-- Low stock alerts -->
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Low Stock Alerts</h3>
+                <p>Products that need restocking</p>
+            </div>
+            <button class="text-btn" data-go-page="stock">
+                Manage Stock →
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Available Quantity</th>
+                        <th>Minimum Stock</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="low-stock-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Current inventory -->
+    <div class="content-card">
+        <div class="card-heading">
+            <div>
+                <h3>Current Inventory</h3>
+                <p>Overview of available products</p>
+            </div>
+            <button class="text-btn" data-go-page="stock">
+                View All Products →
+            </button>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Stock Status</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboard-table"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+                 
+               
                 <!-- Stock -->
                 <section id="stock" class="page hidden">
                     <div class="page-heading">

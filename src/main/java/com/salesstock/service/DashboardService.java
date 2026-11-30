@@ -1,3 +1,4 @@
+
 package com.salesstock.service;
 
 import com.salesstock.dto.DashboardSummary;
@@ -15,30 +16,47 @@ public class DashboardService {
     private final ProductRepository productRepository;
     private final SaleRepository saleRepository;
 
-    public DashboardService(ProductRepository productRepository,
-                            SaleRepository saleRepository) {
+    public DashboardService(
+            ProductRepository productRepository,
+            SaleRepository saleRepository
+    ) {
         this.productRepository = productRepository;
         this.saleRepository = saleRepository;
     }
 
     public DashboardSummary getSummary() {
+
         long totalProducts = productRepository.count();
-        long lowStockProducts = productRepository.countLowStockProducts();
+
+        long lowStockProducts =
+                productRepository.countLowStockProducts();
+
         long totalSales = saleRepository.count();
 
-        LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
-        LocalDateTime startOfTomorrow = startOfDay.plusDays(1);
+        LocalDateTime startOfDay =
+                LocalDate.now().atStartOfDay();
 
-        BigDecimal todaySales = saleRepository.sumSalesBetween(
-                startOfDay,
-                startOfTomorrow
-        );
+        LocalDateTime startOfTomorrow =
+                startOfDay.plusDays(1);
+
+        long todaySalesCount =
+                saleRepository.countSalesBetween(
+                        startOfDay,
+                        startOfTomorrow
+                );
+
+        BigDecimal todaySales =
+                saleRepository.sumSalesBetween(
+                        startOfDay,
+                        startOfTomorrow
+                );
 
         if (todaySales == null) {
             todaySales = BigDecimal.ZERO;
         }
 
-        BigDecimal totalRevenue = saleRepository.sumAllSales();
+        BigDecimal totalRevenue =
+                saleRepository.sumAllSales();
 
         if (totalRevenue == null) {
             totalRevenue = BigDecimal.ZERO;
@@ -48,6 +66,7 @@ public class DashboardService {
                 totalProducts,
                 lowStockProducts,
                 totalSales,
+                todaySalesCount,
                 todaySales,
                 totalRevenue
         );
