@@ -735,8 +735,8 @@
 
     async function loadData() {
         const [productResponse, salesResponse] = await Promise.all([
-            fetch(`${API}/products`),
-            fetch(`${API}/sales`)
+            window.stockFlowAuth.authorizedFetch(`${API}/products`),
+            window.stockFlowAuth.authorizedFetch(`${API}/sales`)
         ]);
 
         if (!productResponse.ok) {

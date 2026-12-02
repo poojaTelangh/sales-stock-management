@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172b4d">
+    <title>Sign in | StockFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-brand-panel">
+            <div class="login-brand">
+                <div class="brand-logo">S</div>
+                <div>
+                    <h1>StockFlow</h1>
+                    <p>SMART INVENTORY</p>
+                </div>
+            </div>
+
+            <div class="login-brand-copy">
+                <span class="login-kicker">SALES & INVENTORY MANAGEMENT</span>
+                <h2>Manage your business.<br><span>Move forward with clarity.</span></h2>
+                <p>Keep track of products, sales and stock performance from one simple workspace.</p>
+            </div>
+
+            <div class="login-panel-footer">
+                <span class="login-panel-dot"></span>
+                Your business workspace, all in one place
+            </div>
+            <div class="login-decoration login-decoration-one"></div>
+            <div class="login-decoration login-decoration-two"></div>
+        </section>
+
+        <section class="login-form-panel">
+            <div class="login-form-wrap">
+                <div class="login-mobile-brand">
+                    <div class="brand-logo">S</div>
+                    <div>
+                        <h1>StockFlow</h1>
+                        <p>SMART INVENTORY</p>
+                    </div>
+                </div>
+
+                <div class="login-heading">
+                    <span class="login-kicker">WELCOME BACK</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your account details to continue.</p>
+                </div>
+
+                <form id="login-form" class="login-form" novalidate>
+                    <div class="login-field">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="login-field">
+                        <div class="login-password-label">
+                            <label for="password">Password</label>
+                        </div>
+                        <div class="login-password-wrap">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="login-message" class="login-message" role="alert" aria-live="polite"></p>
+
+                    <button type="submit" id="login-submit" class="login-submit">
+                        <span class="login-submit-text">Sign in</span>
+                        <span class="login-submit-arrow" aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <p class="login-help">Secure access for authorized StockFlow users.</p>
+                <p class="login-copyright">© 2026 StockFlow. Smart Sales & Inventory Management.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

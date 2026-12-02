@@ -47,13 +47,16 @@ function showMessage(selector, message, isError = false) {
 }
 
 async function apiRequest(path, options = {}) {
-    const response = await fetch(`${API_BASE}${path}`, {
-        ...options,
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {})
+    const response = await window.stockFlowAuth.authorizedFetch(
+        `${API_BASE}${path}`,
+        {
+            ...options,
+            headers: {
+                "Content-Type": "application/json",
+                ...(options.headers || {})
+            }
         }
-    });
+    );
 
     if (!response.ok) {
         const errorText = await response.text();
@@ -63,7 +66,15 @@ async function apiRequest(path, options = {}) {
     if (response.status === 204) return null;
 
     const responseText = await response.text();
-    return responseText ? JSON.parse(responseText) : null;
+    if (!responseText) {
+    return null;
+    }
+
+    try {
+        return JSON.parse(responseText);
+    } catch {
+        return responseText;
+    }
 }
 
 function normalizeProduct(product) {
@@ -1271,6 +1282,27 @@ function renderAll() {
 /* -------------------- STARTUP -------------------- */
 
 document.addEventListener("DOMContentLoaded", async () => {
+
+    // Do not initialize the dashboard unless the user has a login session.
+    if (!window.stockFlowAuth || !window.stockFlowAuth.isAuthenticated()) {
+        window.location.replace("login.html");
+        return;
+    }
+
+    const currentUser = window.stockFlowAuth.getCurrentUser();
+    const userNameElement = $("#current-user-name");
+    const userRoleElement = $("#current-user-role");
+    const userAvatarElement = $("#user-avatar");
+
+    if (userNameElement) userNameElement.textContent = currentUser.username || "User";
+    if (userRoleElement) userRoleElement.textContent = currentUser.role || "STAFF";
+    if (userAvatarElement) {
+        userAvatarElement.textContent = (currentUser.username || "U").charAt(0).toUpperCase();
+    }
+
+    $("#logout-button")?.addEventListener("click", () => {
+        window.stockFlowAuth.logout();
+    });
 
     if ($("#today-label")) {
         $("#today-label").textContent =
