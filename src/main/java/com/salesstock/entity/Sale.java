@@ -15,15 +15,18 @@ public class Sale {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "customer_name", length = 150)
+    private String customerName;
+
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
     private LocalDateTime saleDate;
 
     @OneToMany(
-        mappedBy = "sale",
-        cascade = CascadeType.ALL,
-        orphanRemoval = true
+            mappedBy = "sale",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
     private List<SaleItem> items = new ArrayList<>();
 
@@ -43,6 +46,14 @@ public class Sale {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     public BigDecimal getTotalAmount() {
